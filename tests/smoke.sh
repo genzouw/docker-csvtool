@@ -16,6 +16,8 @@ trap 'rm -rf "$work"' EXIT
 chmod 755 "$work"
 
 seq 1 10 | xargs -n 3 echo | sed 's/ /,/g' >"$work/test.csv"
+# ファイルの権限は umask で決まるため、ディレクトリと同じく明示する。
+chmod 644 "$work/test.csv"
 
 # README の例と同じ引数で実行する。変換に通信は要らないため --network none を足す。
 expected=$'1,4,7,10\n2,5,8\n3,6,9'
